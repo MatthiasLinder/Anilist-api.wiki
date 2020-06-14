@@ -1,16 +1,63 @@
-# The Anime-List API
+The API has the capacity to get, create, edit and delete anime entries. 
 
 ***
 
-To create a user. Send a POST request to the [http://localhost:3000/user/signup](http://localhost:3000/user/signup) address with the following JSON body:
+To get all entries from the API. Send a GET request to the `/anime` endpoint.
+Every entry has an _id attached to it. Which can be used to fetch a specific entry.
 
+***
+
+To get a specific entry from the API. Send a GET request to the `/anime` endpoint with the ID appended.
+
+`/anime/5ee4e1d9ee34fe2da8218644`
+
+***
+
+To create, edit and delete entries you have to create a user account. Which upon login provides an authorization token.
+To create a user account. Send a POST request to the /user/signup endpoint with the following JSON body:
 ```
 {
-    `"email": "email_here",`
-    `"password": "password_here"`
+    "email": "email_here",
+    "password": "password_here"
 }
 ```
 
-Afterwards you will receive a successful authentication message and a token string which can be used to pass several requests and in turn create, edit and delete data entries.
+***
+
+To log into the account and get an authorization token. Send a POST request to the /user/login endpoint with the following JSON body:
+```
+{
+    "email": "email_here",
+    "password": "password_here"
+}
+```
+The API will then send a response with a status message and an authorization token, which lasts for 1 hour.
 
 ***
+
+To create an entry. Send a POST request to the `/anime` endpoint with the following data:
+```
+name
+description
+category
+episode_count
+animeImag
+```
+An Image can be uploaded and linked to an entry. Although it is not required.
+
+***
+
+To edit a preexisting entry. Send a PATCH request to the `/anime` endpoint with the ID appended. Send the following JSON body:
+```
+[
+    { "propName": "name", "value": "NEW_VALUE"},
+
+    // Create multiple lines to change multiple fields.
+    { "propName": "description", "value": "NEW_VALUE"},
+]
+```
+If you want to replace one field then only one line is needed. If you want to replace multiple, then create multiple lines with different field names and values.
+
+***
+
+To delete an entry. Send a DELETE request to the `/anime` endpoint with the ID appended. It will delete the entry.
